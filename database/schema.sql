@@ -37,7 +37,6 @@ CREATE TABLE user_interests (
   CONSTRAINT fk_ui_interest FOREIGN KEY (interest_code) REFERENCES interests (code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Undirected edge stored once, with user_low < user_high
 CREATE TABLE friendships (
   user_low  INT NOT NULL,
   user_high INT NOT NULL,
@@ -52,7 +51,7 @@ CREATE TABLE cluster_models (
   model_version       VARCHAR(36)  NOT NULL,
   k                   INT          NOT NULL,
   s3_key              VARCHAR(255) NOT NULL,
-  trained_at          DATETIME     NOT NULL,   -- UTC
+  trained_at          DATETIME     NOT NULL,   
   training_user_count INT          NOT NULL,
   PRIMARY KEY (model_version),
   UNIQUE KEY uq_cm_s3_key (s3_key),
