@@ -1,0 +1,199 @@
+{
+  "fixture_version": "team-plan-v1",
+  "feature_schema_version": 1,
+  "feature_names": [
+    "music",
+    "sports",
+    "gaming",
+    "reading",
+    "hiking",
+    "movies",
+    "cooking",
+    "photography"
+  ],
+  "users": [
+    {
+      "user_id": 1,
+      "username": "alex",
+      "location": "evanston",
+      "interests": [
+        "music",
+        "sports"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 2,
+      "username": "blair",
+      "location": "evanston",
+      "interests": [
+        "music",
+        "sports",
+        "hiking"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 3,
+      "username": "casey",
+      "location": "evanston",
+      "interests": [
+        "music",
+        "sports",
+        "reading",
+        "movies"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 4,
+      "username": "drew",
+      "location": "evanston",
+      "interests": [
+        "music",
+        "hiking"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 5,
+      "username": "ellis",
+      "location": "evanston",
+      "interests": [
+        "sports",
+        "gaming",
+        "reading"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 6,
+      "username": "frankie",
+      "location": "evanston",
+      "interests": [
+        "music",
+        "reading"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 7,
+      "username": "gray",
+      "location": "chicago",
+      "interests": [
+        "gaming",
+        "movies"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 8,
+      "username": "harper",
+      "location": "chicago",
+      "interests": [
+        "reading",
+        "cooking",
+        "photography"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    },
+    {
+      "user_id": 9,
+      "username": "indigo",
+      "location": "chicago",
+      "interests": [
+        "music",
+        "sports",
+        "hiking"
+      ],
+      "gender": null,
+      "preferences": {
+        "same_location_only": false
+      }
+    }
+  ],
+  "friend_edges": [
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "training": {
+    "user_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "k": 3,
+    "seed": 42,
+    "max_iter": 100,
+    "tolerance": 1e-06
+  },
+  "holdout_user_ids": [
+    9
+  ],
+  "activities": [
+    {
+      "activity_id": 101,
+      "organizer_id": 1,
+      "title": "Music meetup",
+      "interest_code": "music",
+      "location": "evanston",
+      "capacity": 4
+    }
+  ],
+  "memberships": [
+    {
+      "activity_id": 101,
+      "user_id": 1,
+      "status": "accepted",
+      "pick_step": 0,
+      "score": null
+    }
+  ]
+}

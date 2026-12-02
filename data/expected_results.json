@@ -1,0 +1,670 @@
+{
+  "expected_results_version": 1,
+  "dataset": "small",
+  "seed_file": "seed.json",
+  "generation_seed": null,
+  "numeric_tolerance": 1e-06,
+  "rules": {
+    "recommendation_preferences": "bidirectional_same_location_only",
+    "recommendation_tie_break": "lower_user_id",
+    "group_tie_break": "higher_user_id",
+    "clustering_tie_break": "lower_cluster_id"
+  },
+  "training": {
+    "user_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "k": 3,
+    "seed": 42,
+    "max_iter": 100,
+    "tolerance": 1e-06
+  },
+  "recommendation_cases": [
+    {
+      "name": "user_1",
+      "user_id": 1,
+      "limit": 5,
+      "preference_overrides": [],
+      "expected": [
+        {
+          "user_id": 5,
+          "score": 0.5499999999999999,
+          "reasons": {
+            "interest_similarity": 0.25,
+            "friend_similarity": 1.0,
+            "mutual_friend_count": 1,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 2,
+          "score": 0.5,
+          "reasons": {
+            "interest_similarity": 0.6666666666666666,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 3,
+          "score": 0.4,
+          "reasons": {
+            "interest_similarity": 0.5,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 9,
+          "score": 0.39999999999999997,
+          "reasons": {
+            "interest_similarity": 0.6666666666666666,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": false
+          }
+        },
+        {
+          "user_id": 4,
+          "score": 0.3,
+          "reasons": {
+            "interest_similarity": 0.3333333333333333,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "user_1_same_location_only",
+      "user_id": 1,
+      "limit": 5,
+      "preference_overrides": [
+        {
+          "user_id": 1,
+          "same_location_only": true
+        }
+      ],
+      "expected": [
+        {
+          "user_id": 5,
+          "score": 0.5499999999999999,
+          "reasons": {
+            "interest_similarity": 0.25,
+            "friend_similarity": 1.0,
+            "mutual_friend_count": 1,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 2,
+          "score": 0.5,
+          "reasons": {
+            "interest_similarity": 0.6666666666666666,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 3,
+          "score": 0.4,
+          "reasons": {
+            "interest_similarity": 0.5,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 4,
+          "score": 0.3,
+          "reasons": {
+            "interest_similarity": 0.3333333333333333,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "candidate_requires_same_location",
+      "user_id": 1,
+      "limit": 9,
+      "preference_overrides": [
+        {
+          "user_id": 9,
+          "same_location_only": true
+        }
+      ],
+      "expected": [
+        {
+          "user_id": 5,
+          "score": 0.5499999999999999,
+          "reasons": {
+            "interest_similarity": 0.25,
+            "friend_similarity": 1.0,
+            "mutual_friend_count": 1,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 2,
+          "score": 0.5,
+          "reasons": {
+            "interest_similarity": 0.6666666666666666,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 3,
+          "score": 0.4,
+          "reasons": {
+            "interest_similarity": 0.5,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 4,
+          "score": 0.3,
+          "reasons": {
+            "interest_similarity": 0.3333333333333333,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": true
+          }
+        },
+        {
+          "user_id": 7,
+          "score": 0.0,
+          "reasons": {
+            "interest_similarity": 0.0,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": false
+          }
+        },
+        {
+          "user_id": 8,
+          "score": 0.0,
+          "reasons": {
+            "interest_similarity": 0.0,
+            "friend_similarity": 0.0,
+            "mutual_friend_count": 0,
+            "same_location": false
+          }
+        }
+      ]
+    }
+  ],
+  "initial_centroid_user_ids": [
+    2,
+    1,
+    6
+  ],
+  "model_payload": {
+    "feature_schema_version": 1,
+    "feature_names": [
+      "music",
+      "sports",
+      "gaming",
+      "reading",
+      "hiking",
+      "movies",
+      "cooking",
+      "photography"
+    ],
+    "k": 3,
+    "centroids": [
+      [
+        1.0,
+        0.5,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.75,
+        0.5,
+        0.5,
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ]
+    ],
+    "seed": 42,
+    "max_iter": 100,
+    "tolerance": 1e-06,
+    "iterations": 2
+  },
+  "training_assignments": [
+    {
+      "user_id": 1,
+      "cluster_id": 1,
+      "distance": 1.0307764064044151
+    },
+    {
+      "user_id": 2,
+      "cluster_id": 0,
+      "distance": 0.5
+    },
+    {
+      "user_id": 3,
+      "cluster_id": 1,
+      "distance": 1.0307764064044151
+    },
+    {
+      "user_id": 4,
+      "cluster_id": 0,
+      "distance": 0.5
+    },
+    {
+      "user_id": 5,
+      "cluster_id": 1,
+      "distance": 1.0307764064044151
+    },
+    {
+      "user_id": 6,
+      "cluster_id": 2,
+      "distance": 0.8660254037844386
+    },
+    {
+      "user_id": 7,
+      "cluster_id": 1,
+      "distance": 1.25
+    },
+    {
+      "user_id": 8,
+      "cluster_id": 2,
+      "distance": 0.8660254037844386
+    }
+  ],
+  "holdout_cases": [
+    {
+      "user": {
+        "user_id": 9,
+        "username": "indigo",
+        "location": "chicago",
+        "interests": [
+          "music",
+          "sports",
+          "hiking"
+        ],
+        "gender": null,
+        "preferences": {
+          "same_location_only": false
+        }
+      },
+      "expected": {
+        "user_id": 9,
+        "cluster_id": 0,
+        "distance": 0.5
+      }
+    }
+  ],
+  "group_matching_cases": [
+    {
+      "name": "initial",
+      "activity": {
+        "activity_id": 101,
+        "organizer_id": 1,
+        "title": "Music meetup",
+        "interest_code": "music",
+        "location": "evanston",
+        "capacity": 4
+      },
+      "memberships": [
+        {
+          "activity_id": 101,
+          "user_id": 1,
+          "status": "accepted",
+          "pick_step": 0,
+          "score": null
+        }
+      ],
+      "expected": {
+        "user_id": 2,
+        "score": 0.6499999999999999,
+        "reasons": {
+          "group_compatibility": 0.5,
+          "activity_interest_match": true
+        }
+      },
+      "ranked_candidates": [
+        {
+          "user_id": 2,
+          "score": 0.6499999999999999,
+          "reasons": {
+            "group_compatibility": 0.5,
+            "activity_interest_match": true
+          }
+        },
+        {
+          "user_id": 3,
+          "score": 0.58,
+          "reasons": {
+            "group_compatibility": 0.4,
+            "activity_interest_match": true
+          }
+        },
+        {
+          "user_id": 6,
+          "score": 0.51,
+          "reasons": {
+            "group_compatibility": 0.3,
+            "activity_interest_match": true
+          }
+        },
+        {
+          "user_id": 4,
+          "score": 0.51,
+          "reasons": {
+            "group_compatibility": 0.3,
+            "activity_interest_match": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "after_first_accepts",
+      "activity": {
+        "activity_id": 101,
+        "organizer_id": 1,
+        "title": "Music meetup",
+        "interest_code": "music",
+        "location": "evanston",
+        "capacity": 4
+      },
+      "memberships": [
+        {
+          "activity_id": 101,
+          "user_id": 1,
+          "status": "accepted",
+          "pick_step": 0,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 2,
+          "status": "accepted",
+          "pick_step": 1,
+          "score": 0.6499999999999999
+        }
+      ],
+      "expected": {
+        "user_id": 4,
+        "score": 0.6849999999999999,
+        "reasons": {
+          "group_compatibility": 0.5499999999999999,
+          "activity_interest_match": true
+        }
+      },
+      "ranked_candidates": [
+        {
+          "user_id": 4,
+          "score": 0.6849999999999999,
+          "reasons": {
+            "group_compatibility": 0.5499999999999999,
+            "activity_interest_match": true
+          }
+        },
+        {
+          "user_id": 3,
+          "score": 0.5589999999999999,
+          "reasons": {
+            "group_compatibility": 0.37,
+            "activity_interest_match": true
+          }
+        },
+        {
+          "user_id": 6,
+          "score": 0.4925,
+          "reasons": {
+            "group_compatibility": 0.275,
+            "activity_interest_match": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "after_next_candidate_rejects",
+      "activity": {
+        "activity_id": 101,
+        "organizer_id": 1,
+        "title": "Music meetup",
+        "interest_code": "music",
+        "location": "evanston",
+        "capacity": 4
+      },
+      "memberships": [
+        {
+          "activity_id": 101,
+          "user_id": 1,
+          "status": "accepted",
+          "pick_step": 0,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 2,
+          "status": "accepted",
+          "pick_step": 1,
+          "score": 0.6499999999999999
+        },
+        {
+          "activity_id": 101,
+          "user_id": 4,
+          "status": "rejected",
+          "pick_step": 2,
+          "score": 0.6849999999999999
+        }
+      ],
+      "expected": {
+        "user_id": 3,
+        "score": 0.5589999999999999,
+        "reasons": {
+          "group_compatibility": 0.37,
+          "activity_interest_match": true
+        }
+      },
+      "ranked_candidates": [
+        {
+          "user_id": 3,
+          "score": 0.5589999999999999,
+          "reasons": {
+            "group_compatibility": 0.37,
+            "activity_interest_match": true
+          }
+        },
+        {
+          "user_id": 6,
+          "score": 0.4925,
+          "reasons": {
+            "group_compatibility": 0.275,
+            "activity_interest_match": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "pending_invitation",
+      "activity": {
+        "activity_id": 101,
+        "organizer_id": 1,
+        "title": "Music meetup",
+        "interest_code": "music",
+        "location": "evanston",
+        "capacity": 4
+      },
+      "memberships": [
+        {
+          "activity_id": 101,
+          "user_id": 1,
+          "status": "accepted",
+          "pick_step": 0,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 2,
+          "status": "pending",
+          "pick_step": 1,
+          "score": 0.6499999999999999
+        }
+      ],
+      "expected": null,
+      "ranked_candidates": []
+    },
+    {
+      "name": "full",
+      "activity": {
+        "activity_id": 101,
+        "organizer_id": 1,
+        "title": "Music meetup",
+        "interest_code": "music",
+        "location": "evanston",
+        "capacity": 4
+      },
+      "memberships": [
+        {
+          "activity_id": 101,
+          "user_id": 1,
+          "status": "accepted",
+          "pick_step": 0,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 2,
+          "status": "accepted",
+          "pick_step": 1,
+          "score": 0.6499999999999999
+        },
+        {
+          "activity_id": 101,
+          "user_id": 4,
+          "status": "accepted",
+          "pick_step": 2,
+          "score": 0.6849999999999999
+        },
+        {
+          "activity_id": 101,
+          "user_id": 3,
+          "status": "accepted",
+          "pick_step": 3,
+          "score": 0.524
+        }
+      ],
+      "expected": null,
+      "ranked_candidates": []
+    },
+    {
+      "name": "no_candidates",
+      "activity": {
+        "activity_id": 101,
+        "organizer_id": 1,
+        "title": "Music meetup",
+        "interest_code": "music",
+        "location": "evanston",
+        "capacity": 4
+      },
+      "memberships": [
+        {
+          "activity_id": 101,
+          "user_id": 1,
+          "status": "accepted",
+          "pick_step": 0,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 2,
+          "status": "rejected",
+          "pick_step": 1,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 3,
+          "status": "rejected",
+          "pick_step": 2,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 4,
+          "status": "rejected",
+          "pick_step": 3,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 5,
+          "status": "rejected",
+          "pick_step": 4,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 6,
+          "status": "rejected",
+          "pick_step": 5,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 7,
+          "status": "rejected",
+          "pick_step": 6,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 8,
+          "status": "rejected",
+          "pick_step": 7,
+          "score": null
+        },
+        {
+          "activity_id": 101,
+          "user_id": 9,
+          "status": "rejected",
+          "pick_step": 8,
+          "score": null
+        }
+      ],
+      "expected": null,
+      "ranked_candidates": []
+    }
+  ]
+}
