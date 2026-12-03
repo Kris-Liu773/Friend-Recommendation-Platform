@@ -17,9 +17,9 @@ ROUTES = [("GET", "/users"),
           ("POST", "/friendships"),
           ("GET", "/users/{user_id}/recommendations"),
           ("POST", "/activities"),
-          ("GET", "/activites/{activity_id}"),
-          ("POST", "/activites/{activity_id}/invitations/next"),
-          ("PUT", "/activites/{activity_id}/invitations/{user_id}"),
+          ("GET", "/activities/{activity_id}"),
+          ("POST", "/activities/{activity_id}/invitations/next"),
+          ("PUT", "/activities/{activity_id}/invitations/{user_id}"),
           ("POST", "/clusters/train"),
           ("POST", "/users/{user_id}/cluster-assignment"),
           ("GET", "/models"),
@@ -49,7 +49,7 @@ def lambda_handler(event, context):
             if name == "model_version":
                 continue
             if not value.isascii() or not value.isdigit() or int(value) < 1:
-                return api_utils.error(400, name + "must be a positive integer")
+                return api_utils.error(400, name + " must be a positive integer")
             params[name] = int(value)
 
         body = {}
